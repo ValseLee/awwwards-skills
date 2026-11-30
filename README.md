@@ -11,7 +11,7 @@
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Agent_Skills-compatible-1b1b19?style=flat-square" alt="Agent Skills compatible"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1b1b19?style=flat-square" alt="MIT license"></a>
   <a href="#requirements"><img src="https://img.shields.io/badge/node-%E2%89%A5%2022.20-1b1b19?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node 22.20 or later"></a>
-  <a href="https://github.com/juliobsz/skills/actions/workflows/ci.yml"><img src="https://github.com/juliobsz/skills/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/ValseLee/awwwards-skills/actions/workflows/ci.yml"><img src="https://github.com/ValseLee/awwwards-skills/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 </p>
 
 <p>
@@ -21,6 +21,10 @@
 [Demo](#demo) · [Install](#install) · [Usage](#usage) · [How it works](#how-it-works) · [Limits](#limits) · [/jury](#jury)
 
 </div>
+
+> **Fork of [juliobsz/skills](https://github.com/juliobsz/skills)** at `65131d3`. Reviews here give a pass/fail floor and
+> cited observations instead of scores, and /awwwards interviews the owner first. What changed and why:
+> [CHANGES-celan.md](CHANGES-celan.md).
 
 ```
 > make me a portfolio, my name is Julio
@@ -33,7 +37,7 @@ in one, then hands back a site it has already checked in a real browser.
 
 ```bash
 npx skills add wheresryan22/anatomy -g   # optional: interactive isometric explainer figures
-npx skills add juliobsz/skills -g
+npx skills add ValseLee/awwwards-skills -g
 ```
 
 Open a **new** agent session, then type `/awwwards` or just ask for a website.
@@ -54,15 +58,15 @@ there's nothing to install first, and it detects your agents (Claude Code, Codex
 Gemini CLI, OpenCode, Copilot and more) and lets you pick.
 
 ```bash
-npx skills add juliobsz/skills -g
+npx skills add ValseLee/awwwards-skills -g
 ```
 
 | Command | Result |
 |---|---|
-| `npx skills add juliobsz/skills -g -a claude-code` | Claude Code only (use `codex`, `cursor`… for others) |
-| `npx skills add juliobsz/skills` | This project only, instead of your user folder |
-| `npx skills add juliobsz/skills -g --skill jury` | One skill only (`awwwards` or `jury`) |
-| `npx skills add juliobsz/skills -g --copy` | Copy the files instead of linking them |
+| `npx skills add ValseLee/awwwards-skills -g -a claude-code` | Claude Code only (use `codex`, `cursor`… for others) |
+| `npx skills add ValseLee/awwwards-skills` | This project only, instead of your user folder |
+| `npx skills add ValseLee/awwwards-skills -g --skill jury` | One skill only (`awwwards` or `jury`) |
+| `npx skills add ValseLee/awwwards-skills -g --copy` | Copy the files instead of linking them |
 | `npx skills update -g` | Update to the latest version |
 | `npx skills remove awwwards jury -g` | Uninstall |
 
@@ -75,11 +79,11 @@ it off.
 If you prefer Claude Code's plugin system, which updates the skill for you:
 
 ```
-/plugin install awwwards --marketplace juliobsz/skills
-/plugin install jury --marketplace juliobsz/skills
+/plugin install awwwards --marketplace ValseLee/awwwards-skills
+/plugin install jury --marketplace ValseLee/awwwards-skills
 ```
 
-On Claude Code before 2.1.275, run `/plugin marketplace add juliobsz/skills` and then
+On Claude Code before 2.1.275, run `/plugin marketplace add ValseLee/awwwards-skills` and then
 `/plugin install awwwards@juliobsz` (or `jury@juliobsz`). The skills then run as
 `/awwwards:awwwards` and `/jury:jury`. Use the plugin or the skills CLI, not both, or each
 skill shows up twice.
@@ -346,7 +350,7 @@ patterns in `awwwards/references/`.
 
 ## Support
 
-Found a bug or have an idea? [Open an issue](https://github.com/juliobsz/skills/issues/new/choose).
+Found a bug or have an idea? [Open an issue](https://github.com/ValseLee/awwwards-skills/issues/new/choose).
 
 ## License
 

@@ -101,7 +101,8 @@ card의 첫 표는 바닥 통과표다. 파일 이름은 `scorecard.md`에서 `c
   - `.claude-plugin/marketplace.json`의 jury description을 "Review any website … No scores."로 바꿨다.
   - `.github/ISSUE_TEMPLATE/bug_report.yml`의 "/jury output (the score card)"를 "(the card)"로 바꿨다.
   - `.gitignore`에 `!/CHANGES-celan.md`를 더했다. `/*`가 루트의 새 파일을 모두 무시하기 때문이다.
-- 그대로 둔 것: README의 설치 절은 upstream 저장소 이름(`juliobsz/skills`)을 쓴다. fork 안내로 바꿀지는 정하지 않았다.
+- README의 설치 명령, plugin marketplace 주소, CI 배지, 이슈 링크를 fork(`ValseLee/awwwards-skills`)로 바꿨다. 첫 화면에 fork라는 안내와 이 파일 링크를 더했다. marketplace.json의 homepage·repository도 fork로 바꿨다.
+- 그대로 둔 것: marketplace 이름 `juliobsz`(그래서 plugin 이름은 `awwwards@juliobsz`, `jury@juliobsz` 그대로다), author, LICENSE의 저작권 표기.
 
 ## 검증 (2026-11-30)
 | 명령 | 결과 |
