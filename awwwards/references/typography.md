@@ -1,6 +1,6 @@
 # Typography
 
-Type is most of the Design score. Winning sites are recognisable from a crop of their type.
+Type carries most of Design. Winning sites are recognisable from a crop of their type.
 
 ## Choosing: role first, then voice
 

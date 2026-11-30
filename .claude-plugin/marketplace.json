@@ -21,7 +21,7 @@
     {
       "name": "jury",
       "source": "./jury",
-      "description": "Score any website the way an Awwwards jury would: real-browser evidence, a blind critic, and a ranked fix list.",
+      "description": "Review any website the way an Awwwards juror would: real-browser evidence, a blind critic, a pass/fail floor, and a fix list. No scores.",
       "author": { "name": "juliobsz", "url": "https://github.com/juliobsz" },
       "homepage": "https://github.com/juliobsz/skills",
       "repository": "https://github.com/juliobsz/skills",

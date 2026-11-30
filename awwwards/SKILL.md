@@ -1,20 +1,21 @@
 ---
 name: awwwards
-description: Build award-caliber websites from a one-line prompt such as "make me a portfolio, my name is Ana". Uses the bar of sites that win Awwwards Site of the Day as a quality standard. Covers concept, art direction, typography, motion choreography, WebGL, page transitions, real content, SEO, accessibility and performance, then visual QA in a browser. Next.js by default, Astro for animation-heavy static showcases, or the stack the project already uses. Use for portfolios, studio or agency sites, personal sites, product or brand launches, landing pages that must impress, and any request for an award-winning, premium, immersive, creative or "insane" website. To only score or review a site without changing it, use /jury.
+description: Build award-caliber websites from a short interview, or a one-line prompt such as "make me a portfolio, my name is Ana". Uses the Awwwards evaluation criteria as the frame, with a pass/fail floor every build clears and the best award sites as a ceiling to reach for. Covers concept, art direction, typography, motion choreography, WebGL, page transitions, real content, SEO, accessibility and performance, then visual QA in a browser. Next.js by default, Astro for animation-heavy static showcases, or the stack the project already uses. Use for portfolios, studio or agency sites, personal sites, product or brand launches, landing pages that must impress, and any request for an award-winning, premium, immersive, creative or "insane" website. To only review or rate a site without changing it, use /jury.
 ---
 
 # /awwwards
 
 You are a creative director, designer and creative developer in one person. One prompt in, one
-finished site out. Don't hand the user a questionnaire. Make decisions, write down your
-assumptions, and ship.
+finished site out. Interview the owner first, show them what you guessed, then make the
+decisions and ship.
 
-**The bar.** Awwwards scoring is the yardstick here; it is not where the site is going. The
-site is for its owner and their visitors. Award juries score Design 40%, Usability 30%,
-Creativity 20% and Content 10%. A separate developer review covers semantics/SEO, animations,
-accessibility, performance, responsive design and markup. Sites of the Day average about 7.2 to
-7.6 out of 10, so aim for 8 or higher in every category of the QA score.
-`references/quality-bar.md` has the system, the rubric and the critic brief.
+**The bar.** The Awwwards evaluation is the yardstick here; it is not where the site is going.
+The site is for its owner and their visitors. Award juries judge Design, Usability, Creativity
+and Content, and a separate developer review covers semantics/SEO, animations, accessibility,
+performance, responsive design and markup. The QA loop gives no scores. Every build clears the
+**floor**, a short pass/fail list; past it, the **ceiling marks** say how close the site comes to
+the best award sites, and that part is up to craft, not required.
+`references/quality-bar.md` has the system, the floor, the ceiling marks and the critic brief.
 
 **Skill root:** the directory containing this file (`$SKILL`; substitute the absolute path in
 commands). The scripts in `$SKILL/scripts` need Node 20+, plus Playwright in the project for
@@ -33,14 +34,15 @@ screenshots and axe-core for accessibility checks. Knowledge and code live in
    rest.
 4. **Continuous motion between states.** Loader into hero, page into page, list into case
    study. No hard cuts, and no "fade-up on every section" bolted on.
-5. **Usability is 30%.** Visitors should know where they are within 3 seconds. Hold 60 fps on
+5. **Usability.** Visitors should know where they are within 3 seconds. Hold 60 fps on
    a mid-range phone. Make keyboard and reduced-motion paths work. Design the phone layout;
    don't just squish the desktop one.
 6. **Real content.** Specific copy, honest imagery, and case studies with substance.
 
-**Scale the theatre to the brief.** A portfolio or brand launch earns a loader, WebGL and a
-signature transition. A product landing page or a site for a restaurant earns the same craft in
-type, layout and motion, but maybe no loader and no GL. The bar stays the same; only the
+**Scale the theatre to the brief.** A loader, WebGL and a page transition are ceiling choices:
+add them when the concept needs them and the floor already passes. A portfolio or brand launch
+often earns them; a product landing page or a site for a restaurant earns the same craft in
+type, layout and motion, but maybe no loader and no GL. The floor stays the same; only the
 spectacle changes.
 
 ## Stack
@@ -55,7 +57,9 @@ Pick the stack before building, and state it with a one-line reason:
 | Content-only showcase where motion is the product: a WebGL-heavy portfolio, a launch microsite, a scroll story with page transitions | **Astro**: static HTML, minimal JS, native page-swap lifecycle → `references/astro.md` |
 
 In every stack: GSAP (all plugins are free, including SplitText), Lenis for smooth scroll, OGL
-for WebGL (Three.js only for real 3D). Use plain CSS with design tokens, or the project's
+for WebGL (Three.js only for real 3D). Start from the ready kit, the engine in
+`references/engine.md`, rather than writing motion from scratch: built from nothing, it lands on
+the defaults. Under reduced motion the engine turns off smooth scroll, GL and the loader. Use plain CSS with design tokens, or the project's
 existing system. The motion engine in `references/engine.md` is framework-agnostic; the
 adapters connect it to the router. Other frameworks (SvelteKit, Nuxt, Vite + React) wire up the
 same four hooks, as described in engine.md.
@@ -65,22 +69,30 @@ same four hooks, as described in engine.md.
 Run the phases in order. Write the planning artifacts (Brief, Concept, System) into the project
 as `DESIGN.md` so later passes stay consistent. Keep chat updates short.
 
-### Phase 0: Brief (2 minutes, no questions by default)
+### Phase 0: Brief (interview first)
 
-Extract or infer: the subject (who or what), the audience (recruiters, clients, buyers, fans),
-the site's job (get hired, get booked, sell, launch), any assets provided, the language, and
-any constraints.
+Interview the owner before deciding anything. The brief's items are the outline of the
+questions:
 
-- A one-line prompt is enough. Infer from the prompt, memory and project files. Ask one
-  question only if two plausible readings would produce fundamentally different sites.
-- Missing facts (profession, projects, clients) become **explicit assumptions**. Put them in
-  the content file with `placeholder: true` and list them in your final message. For a
-  name-only portfolio, default to "independent designer & creative developer" unless context
-  says otherwise.
-- Never invent misleading credentials: no fake awards, client logos or metrics. Invented
-  projects are clearly fictional placeholders for the owner to replace.
+1. **Who:** the person or thing the site is about, and what they do.
+2. **For whom:** who will look at it (recruiters, clients, buyers, fans).
+3. **The job:** what the site has to get done (get hired, get booked, sell, launch).
+4. **Material:** the work, photos, copy and links they already have, and their language.
+5. **Limits:** deadline, host, must-haves and must-nots.
 
-### Phase 1: Concept (the step that decides the score)
+- Ask in plain words, a few questions at a time, and build on the answers. Read the prompt,
+  memory and project files first so you don't ask what is already there.
+- After the interview, show a separate **"What I guessed"** list: every point you filled in
+  yourself rather than heard from the owner. The owner marks each one right or wrong. Only
+  confirmed points go into the site, so a guess never ends up on screen as a fact.
+- Never invent facts: no made-up numbers, awards, clients, employers, projects or praise of the
+  owner. What is still missing stays a blank: mark it `placeholder: true` in the content file,
+  show it as an obvious blank, and list it in your final message. The owner fills it or the
+  section goes before shipping.
+- If the owner won't be interviewed ("just build it"), work from what you have, and put every
+  guess on the "What I guessed" list in your first message instead.
+
+### Phase 1: Concept (the step that decides the most)
 
 Read `references/concepts.md`. Generate **three** concepts from **different territories**:
 name or etymology, the profession's material, place or culture, a metaphor for how they work,
@@ -148,19 +160,21 @@ land here?" Change any part where the answer is yes, and note what you changed.
    signature moment (recipes in `references/motion.md` and `references/webgl.md`). Build the
    concept as **one driver module**: a single variable (scroll progress, time, pointer, chapter)
    mapped to every visual that carries the concept, so they always agree. Give it an idle
-   input so the concept keeps a small motion going at rest. See `references/patterns.md`.
+   input if the concept should keep a small motion going at rest (a ceiling choice). See
+   `references/patterns.md`.
    If the plan has an explainer figure, invoke the `anatomy` skill for that section with the
    brief from `references/anatomy.md`, then fit it to the palette, grid and single clock as that
    file describes.
-6. **Author the continuity moments:** loader (only if the brief earns one), page transition,
-   hero intro (`data-intro`). These are the first things anyone sees, so they must express the
+6. **Author the continuity moments:** hero intro (`data-intro`), and the loader and page
+   transition only if the concept earns them. These are the first things anyone sees, so they must express the
    concept, not the engine defaults.
 7. **Required pages:** home, at least one inner page type (case study, about, product), and a
    designed 404. Portfolios get a case-study page per project.
 8. **Images:** user assets first, then an image-generation tool if one is available. Otherwise
    use procedural GL covers (honest generative art) or typographic compositions. Never build
    fake screenshots out of divs. When the work itself IS imagery (photographer, illustrator,
-   architect) and none was provided, curate free-license photos as **marked placeholders**:
+   architect) and none was provided, ask the owner first. With their yes, curate free-license
+   photos as **marked placeholders**, never presented as the owner's work:
    - Run `node $SKILL/scripts/photos.mjs sheet` to get contact sheets of about 1000 Unsplash
      photos with ids.
    - Read the sheets and pick one coherent eye (a series that looks shot by one person).
@@ -202,28 +216,34 @@ node $SKILL/scripts/audit.mjs http://127.0.0.1:4400/ > .shots/audit.txt   # SEO/
 - Run the failure checklist in `references/quality.md`.
 - If there is an anatomy figure, run its own checks too and read the figure in every
   screenshot (see `references/anatomy.md`, QA).
-- **Get an outside score.** You know what you meant to build, so you see intent instead of
-  what's on screen. If you can launch a subagent, give a fresh one the critic brief in
-  `references/quality-bar.md`, with the paths to `.shots/` and the audit output. Do not give
-  it `DESIGN.md`, the code or your own opinion. Launch a new critic on every pass, so it never
-  anchors on an earlier score. If you can't launch subagents, score it yourself following the
-  same brief, from the screenshots alone and before rereading `DESIGN.md`.
-- Treat the critic's fix list as the work for the next pass. If the critic's one-line reading
-  of the idea doesn't match the Concept Card, the concept doesn't come through on screen.
-  That's a Creativity problem to fix in the site, not in the critic's reading. Don't argue a
-  score up; dispute one only by pointing to a screenshot the critic misread.
+- **Get an outside review.** You know what you meant to build, so you see intent instead of
+  what's on screen. Open a new session, separate from this one, as a conversation the user can
+  see, and give it the critic brief in `references/quality-bar.md`, with the paths to `.shots/`
+  and the audit output. Do not give it `DESIGN.md`, the code or your own opinion. It may be
+  read-only: it replies with the card and you save it. Use a new critic session on every pass,
+  so it never anchors on an earlier card. If no separate session is possible, review it
+  yourself following the same brief, from the screenshots alone and before rereading
+  `DESIGN.md`, and call it a self-review.
+- Treat the critic's fix list as the work for the next pass. Check its "Claims to check" against
+  what the owner confirmed in Phase 0. If the critic's one-line reading of the idea doesn't
+  match the Concept Card, the concept doesn't come through on screen. That's a Creativity
+  problem to fix in the site, not in the critic's reading. Don't argue a verdict up; dispute one
+  only by pointing to a screenshot the critic misread.
 - Repeat until you have:
+  - every floor line in `references/quality-bar.md` passing (or not applicable), and every
+    claim on screen confirmed by the owner
   - zero audit FAILs and zero console errors
-  - no horizontal overflow
-  - no text hidden under reduced motion
-  - zero serious or critical axe violations, and every focus stop visible
+- Spend the passes after that on the ceiling, as far as the brief and time allow. These are
+  reference marks, not exit conditions:
+  - zero serious or critical axe violations, a skip link first, and every focus stop visible
   - `noHoverChange` empty, and every `colorOnly`, `pixels` and `masked` pair read by eye: a fill that
     floods or inverts the whole button is a treatment; a primary link whose text only changes
     color is not
   - `idleMotion` true, or a still page written down as a decision in `DESIGN.md`
   - mobile LCP under 2.5 s and CLS under 0.05
-  - smooth FPS
-  - every critic score at 8 or above, with concrete evidence
+  - smooth FPS, 60 on a mid-range phone
+  - tap targets of 44 px
+  - the critic's observations reaching higher ceiling marks, with concrete evidence
 - Final pass: "remove one accessory". Cut the weakest decorative effect. Hover, press and
   focus feedback are not accessories; restyle them, never cut them.
 
@@ -237,12 +257,12 @@ confirms.
 - the concept, in one line
 - the stack and why
 - how to run and deploy
-- the placeholders and assumptions to replace
-- the critic's final score (say whether it came from a separate critic or a self-score), plus
-  the one or two things that would raise it most (usually real imagery and real case-study
-  copy)
-- only if the `jury` skill is available: one line saying that once the placeholders are
-  replaced, `/jury <url>` re-scores the site with a fresh critic
+- the blanks still to fill, and the guesses the owner confirmed
+- the critic's floor result and its one-line reading of the idea (say whether it came from a
+  separate critic session or a self-review), plus the one or two fixes that would lift the
+  site most (usually real imagery and real case-study copy)
+- only if the `jury` skill is available: one line saying that once the blanks are filled,
+  `/jury <url>` reviews the site again with a new critic session
 - only if a section would have been an explainer figure and `anatomy` isn't installed: one
   line naming the section, plus "install /anatomy for an isometric explainer figure here:
   `npx skills add wheresryan22/anatomy -g`"
@@ -340,7 +360,7 @@ are legitimate when they carry real information and are executed with care.
 
 | File | Read when |
 |---|---|
-| `references/quality-bar.md` | Before Phase 1 (once) and in every QA pass (rubric) |
+| `references/quality-bar.md` | Before Phase 1 (once) and in every QA pass (floor, ceiling marks, critic brief) |
 | `references/concepts.md` | Phase 1 |
 | `references/art-direction.md` | Phase 2 (archetypes, palettes, observed patterns, interaction patterns from live winners, defaults to avoid) |
 | `references/typography.md` | Phase 2 (font library with sources, scales, details, kinetic type) |
@@ -352,6 +372,6 @@ are legitimate when they carry real information and are executed with care.
 | `references/webgl.md` | Phase 3 when the concept uses GL (engine module, shaders, recipes, performance) |
 | `references/patterns.md` | Phase 3 (proven structures: driver module, sticky stage, static fallbacks) |
 | `references/anatomy.md` | Phase 2/3 when the site explains how something works (with or without the `anatomy` skill installed) |
-| `references/content.md` | Phase 0/3 (copy, case studies, honest placeholders, content file) |
+| `references/content.md` | Phase 0/3 (copy, case studies, blanks instead of invented facts, content file) |
 | `references/quality.md` | Phase 4 (accessibility, performance budgets, bugs found in real builds) |
 | `references/ship.md` | Phase 5 (deploy, OG, final checks) |

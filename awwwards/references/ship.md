@@ -32,5 +32,5 @@ a phone in the meantime, serve the build on the local network (`npx serve dist -
 A custom domain from the name (`<name>.studio`, `<name>.design`) reads best for personal sites.
 
 ## Hand-off
-In the final message, list everything the owner must replace (from `placeholder: true`
+In the final message, list every blank the owner must fill (from `placeholder: true`
 entries), where the content lives (`src/data/site.ts`), and how to run, build and deploy.

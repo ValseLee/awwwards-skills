@@ -9,6 +9,7 @@
 !/jury/
 !/README.md
 !/LICENSE
+!/CHANGES-celan.md
 
 # Tests: only the generator, the two fixture apps the references are built from, and the audit fixture.
 # Sites built with the skill (mara, julio, kestrel, ...) stay local.

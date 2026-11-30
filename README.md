@@ -38,7 +38,7 @@ npx skills add juliobsz/skills -g
 
 Open a **new** agent session, then type `/awwwards` or just ask for a website.
 
-The same repo has [/jury](#jury), which scores any site the way an Awwwards jury would: yours,
+The same repo has [/jury](#jury), which reviews any site the way an Awwwards juror would: yours,
 one /awwwards built, or a competitor's.
 
 ## Demo
@@ -160,18 +160,20 @@ cards, "elevate your brand". This skill replaces that default with a process.
   written to `DESIGN.md` and tested against a "genericness check".
 - **Motion with intent.** GSAP, Lenis and WebGL (OGL) where they earn their place, with one
   signature moment and everything else quiet.
-- **Real copy.** No lorem ipsum, fake awards or invented metrics. Anything made up is marked
-  as a placeholder and listed at the end.
+- **Real copy.** No lorem ipsum, fake awards or invented metrics. Anything missing stays a
+  marked blank and is listed at the end.
 - **Verified, not assumed.** A production build, a crawling audit and real-browser screenshots
-  on desktop, mobile and reduced motion, scored against a rubric until every category hits 8/10.
+  on desktop, mobile and reduced motion, checked against a pass/fail floor until every line
+  passes.
 
-Its quality bar is the work that wins [Awwwards](https://www.awwwards.com) Site of the Day. The
-site doesn't need to be submitted anywhere; it just has to be that good.
+Its frame is the [Awwwards](https://www.awwwards.com) evaluation: the floor is what every build
+clears, and the best award sites are the ceiling to reach for. The site doesn't need to be
+submitted anywhere.
 
 ## Usage
 
-Ask in one line and let the agent decide. It writes its assumptions down instead of running a
-questionnaire.
+Ask in one line. The agent interviews you first (who you are, who will look, what the site has
+to do, what material you have, any limits), then shows what it guessed for you to confirm.
 
 ```
 make me a portfolio, my name is Ana
@@ -187,11 +189,11 @@ real projects let the concept come from your story instead of a placeholder.
 
 | Phase | What happens |
 |---|---|
-| **Brief** | Infers who it's for, the audience and the site's job. Missing facts become written assumptions |
+| **Brief** | Interviews you on who it's for, the audience, the site's job, your material and limits, then lists what it guessed for you to confirm. Missing facts stay marked blanks |
 | **Concept** | Three concepts from different territories (your name, your craft's materials, your place, how you work, a formal system), scored on originality and fit. The winner becomes a one-line idea with a signature moment |
 | **Art direction** | Palette by role, type pairing from a curated free-font library, grid, rhythm and motion language, all written to `DESIGN.md`. Then a "genericness test" kills anything an average model would have produced |
 | **Build** | Semantic HTML that looks finished with motion off. Then reveals, page transitions, a loader that tracks real loading, and the signature moment |
-| **QA loop** | Production build, a crawling audit (SEO, metadata, accessibility, weight, placeholder copy, AI-copy tells) and real-browser screenshots on desktop, mobile, reduced motion and mid-transition. It also measures LCP and CLS on a throttled phone, runs axe and tabs through every page. The agent reads every frame, a fresh critic subagent that never saw the plan scores the site against the rubric, and the agent fixes things until every category hits 8/10 |
+| **QA loop** | Production build, a crawling audit (SEO, metadata, accessibility, weight, placeholder copy, AI-copy tells) and real-browser screenshots on desktop, mobile, reduced motion and mid-transition. It also measures LCP and CLS on a throttled phone, runs axe and tabs through every page. The agent reads every frame, a critic in a separate session that never saw the plan checks the floor and writes cited observations, and the agent fixes things until the floor passes, then works toward the ceiling |
 | **Ship** | OG image, favicon, sitemap, robots, then deploy to Vercel, Netlify or Cloudflare (only after you confirm) |
 
 ### Stack
@@ -223,44 +225,42 @@ loading, and keeps content visible without JavaScript or with reduced motion.
   screenshots and fixes. Expect a long session and heavy token use, not a quick snippet.
 - **Results depend on the model.** It was built and tested with Claude Code, Antigravity and Codex. The
   concept and the visual QA are only as good as the model doing them.
-- **Content is yours to finish.** Without real projects, photos and copy, the site ships with
-  clearly marked placeholders that you replace.
-- **8/10 is its own score.** The rubric keeps it honest, but you're the final judge.
+- **Content is yours to finish.** Without real projects, photos and copy, the site has clearly
+  marked blanks that you fill before it ships.
+- **The floor is a minimum, not a verdict.** The critic's observations keep it honest, but
+  you're the final judge.
 
 ## /jury
 
-Scores any website the way an Awwwards jury would. It doesn't have to be a site /awwwards built.
+Reviews any website the way an Awwwards juror would, with observations instead of scores. It
+doesn't have to be a site /awwwards built.
 
 ```
 /jury https://your-site.com
-/jury score this project
+/jury review this project
 /jury https://mine.com vs https://theirs.com
 ```
 
 It shoots one page of every type on desktop, on a throttled phone, with reduced motion and
 from the keyboard. It measures LCP, CLS, FPS, axe and hover feedback, and audits SEO and
-metadata. Then a fresh critic that never sees the code, the design notes or your pitch scores
-Design, Usability, Creativity and Content, plus the six developer areas. Every number cites a
-screenshot or a measurement, and the fixes come ranked by how much score they'd gain.
+metadata. Then a critic in a separate session, which never sees the code, the design notes or
+your pitch, checks a pass/fail floor and writes what is done well and what falls short under
+Design, Usability, Creativity and Content, plus the six developer areas, and which ceiling mark
+each reaches. Every verdict cites a screenshot or a measurement, and the fixes come floor
+misses first. The critic session may be read-only: it replies with the card, and the session
+that launched it saves it.
 
-You get `.jury/<host>/scorecard.md`, next to every screenshot and report behind it. Given a
-local project, it builds and scores the production output, never the dev server. Re-scoring
-after fixes uses a new critic, so it never anchors on the old numbers.
+You get `.jury/<host>/card.md`, next to every screenshot and report behind it. Given a local
+project, it builds and reviews the production output, never the dev server. Reviewing again
+after fixes uses a new critic session, so it never anchors on the old card.
 
-**Checked against real juries.** Run blind on two October 2026 Sites of the Day, the critic
-scored 6.15 and 6.10 where the jury gave 7.28 and 7.24: stricter, by a steady 1.1. So the card
-shows the critic's score and a jury estimate, and the band comes from the estimate. The critic
-is hardest on what juries rarely check (accessibility, SEO, performance on a throttled phone),
-which is why its fix list catches things a jury lets slide.
-
-/awwwards runs the same rubric, scripts and blind critic in its own QA loop, so a site it built
+/awwwards runs the same floor, scripts and blind critic in its own QA loop, so a site it built
 and a site you built are judged the same way.
 
-- **It's an estimate.** /jury isn't affiliated with Awwwards. The criteria and weights are
-  theirs, and public. The jury estimate rests on two sites, both winners; how it holds for
-  weaker sites isn't measured yet.
-- **It judges stills and measurements.** How motion feels, and sound, stay out of the score.
-- **It needs a page it can reach.** Anything behind a login can't be scored; give it a local
+- **No scores.** /jury isn't affiliated with Awwwards. The criteria are theirs, and public; the
+  card uses them as headings, not as a score or an award estimate.
+- **It judges stills and measurements.** How motion feels, and sound, stay out of the card.
+- **It needs a page it can reach.** Anything behind a login can't be reviewed; give it a local
   build instead.
 
 ## Standalone scripts
@@ -281,7 +281,7 @@ node <skill-path>/jury/scripts/shoot.mjs https://your-site.com/ --crawl --nav
 | `serve.mjs` | jury, awwwards | Static server for build output |
 | `og.mjs` | awwwards | Render the OG image from the live hero (needs Playwright) |
 | `font.mjs` | awwwards | Self-host Fontshare / Google fonts (CSS or `next/font` output) |
-| `photos.mjs` | awwwards | Contact sheets of free photos for marked placeholders |
+| `photos.mjs` | awwwards | Contact sheets of free photos for marked placeholders (with the owner's yes) |
 
 <details>
 <summary>Repository layout</summary>
@@ -290,7 +290,7 @@ node <skill-path>/jury/scripts/shoot.mjs https://your-site.com/ --crawl --nav
 awwwards/
   SKILL.md            the workflow and the hard rules
   references/
-    quality-bar.md    scoring weights, rubric, critic brief  (copied from jury/)
+    quality-bar.md    floor, ceiling marks, critic brief  (copied from jury/)
     concepts.md       finding an idea that can't be moved to someone else
     art-direction.md  patterns from recent winners, archetypes, AI defaults to avoid
     typography.md     curated free fonts with sources, scales, setting display type
@@ -298,7 +298,7 @@ awwwards/
     motion.md         choreography and recipes (loader handoff, iris, shared element, index preview…)
     webgl.md          DOM-synced image planes, fullscreen shaders, performance rules  (generated)
     patterns.md       proven structures from test builds (driver module, sticky stage…)
-    content.md        voice, honest placeholders, case-study structure
+    content.md        voice, blanks instead of invented facts, case-study structure
     quality.md        accessibility, performance budgets, bugs found in real builds
     engine.md         framework-agnostic motion engine          (generated)
     nextjs.md         Next.js adapter, layout, metadata, fonts  (generated)
@@ -306,10 +306,9 @@ awwwards/
     ship.md           final checks and deploy
   scripts/            Node helpers; shoot, audit, browser and serve are copied from jury/
 jury/
-  SKILL.md            the review workflow: target, evidence, blind critic, score card
+  SKILL.md            the review workflow: target, evidence, blind critic, card
   references/
-    quality-bar.md    scoring weights, rubric, critic brief
-    calibration.md    the critic against real juries, for the score card (never shown to the critic)
+    quality-bar.md    floor, ceiling marks, critic brief
   scripts/            shoot, audit, browser, serve: no dependencies except Playwright (and axe-core)
 tests/
   nexttest/           Next.js app the generated references are copied from

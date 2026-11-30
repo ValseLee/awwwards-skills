@@ -1,6 +1,6 @@
 # Content and copy
 
-Content is 10% of the score but it colors the other 90%: specific words make a design feel
+Content is the smallest of the four criteria, but it colors the other three: specific words make a design feel
 designed; generic words make any design look like a template.
 
 ## Voice
@@ -15,17 +15,21 @@ designed; generic words make any design look like a template.
 - Labels say what they are: "Work", "About", "Contact", "Next project". No "Explore our universe".
 - One action, one name across the site: if the CTA is "Email me", the footer says "Email me" too.
 
-## Honest placeholders (name-only prompts)
+## Blanks, not invented facts
 
-When facts are missing, write **plausible, clearly fictional** content that demonstrates the design,
-and mark it:
-- In `src/data/site.ts`: `placeholder: true` on invented projects; a top comment listing every assumption.
-- Projects: invent believable client types and briefs, never real company names or logos, never
-  awards, never metrics presented as fact. Titles can be evocative but should sound like real
-  project names ("Harbor Lights", "Atlas of Small Rooms"), not lorem ipsum.
-- Bio: plausible and modest. "Based in [city]" only if known; otherwise omit location.
-- Contact: use an obvious placeholder the owner must replace (`hello@<name>.studio` style domain
-  derived from the name) and list it in the final message.
+Only what the owner said, or confirmed on the "What I guessed" list (SKILL.md, Phase 0), goes on
+screen as fact. When something is missing, leave a blank instead of making it up:
+- No made-up numbers, awards, clients, employers or projects, and no praise of the owner they
+  didn't say about themselves ("detail-oriented", "versatile"). Don't widen one example into a
+  claim about all their work.
+- In `src/data/site.ts`: `placeholder: true` on every blank entry; a top comment listing every
+  blank and every confirmed guess.
+- On screen a blank looks like a blank: a plain labeled empty frame or a short "to add" line in
+  the design's own type, never copy that reads as real.
+- Bio: only what the owner told you. "Based in [city]" only if known; otherwise omit location.
+- Contact: the owner's real address. If you don't have it yet, it is a blank on the list.
+- Before shipping, the owner fills each blank or the section goes. List every remaining one in
+  the final message.
 - Images: generated (image tool) or procedural covers; never stock photos of strangers presented
   as the person or their work.
 
@@ -36,7 +40,7 @@ material without touching markup. Extend the shape to fit the site (products, se
 chapters).
 
 ```ts
-// Assumptions: <list every invented fact here, mirrored in the final message>.
+// Blanks and confirmed guesses: <list each here, mirrored in the final message>.
 export type Project = {
   slug: string;
   title: string;
@@ -46,7 +50,7 @@ export type Project = {
   summary: string;                                     // one sentence: what changed, for whom
   cover: { src?: string; alt: string; seed: number };  // no src → procedural GL cover (seeded)
   body: { heading: string; text: string }[];           // context, idea, craft, outcome
-  placeholder?: boolean;                               // true = invented, owner must replace
+  placeholder?: boolean;                               // true = a blank, owner must fill
 };
 
 export const site = {

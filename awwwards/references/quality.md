@@ -1,9 +1,8 @@
 # Quality: the developer checklist (and the Usability 30%)
 
 These are the six developer criteria: **Semantics/SEO, Animations/Transitions, Accessibility,
-WPO, Responsive Design, Markup/Meta-data.** Recent award winners score about 8 on animations
-but only 6.4 to 7 on accessibility, so accessibility and performance are where you beat the
-field.
+WPO, Responsive Design, Markup/Meta-data.** Award winners tend to be strong on animations and
+weaker on accessibility, so accessibility and performance are where you beat the field.
 
 ## Semantics / SEO / Markup
 - `<html lang>`, one `<h1>`, ordered headings, landmarks (`header`, `nav`, `main`, `footer`),
@@ -78,8 +77,15 @@ field.
 | Mobile display word breaks mid-word | a 4-letter display word at 26vw wrapped mid-word | `white-space: nowrap` + size from `cqi`/`vw` checked at 390 px |
 
 ## QA checklist (tick with evidence)
+
+Floor, required on every build:
+- [ ] Every floor line in `quality-bar.md` passes (or is not applicable), each with its file or field
 - [ ] audit.mjs: 0 FAIL; WARNs reviewed and fixed or justified
-- [ ] shoot.mjs `--crawl` on every page: 0 console errors, 0 failed requests, no overflow (desktop + mobile), reduced `hiddenText` = 0, FPS ≥ 55
+- [ ] shoot.mjs `--crawl` on every page: 0 console errors, 0 failed requests
+- [ ] Every claim on the critic's "Claims to check" list confirmed by the owner; every blank filled or its section removed
+
+Ceiling, reference marks past the floor:
+- [ ] FPS ≥ 55
 - [ ] Throttled mobile: `mobile.vitals.lcpMs` < 2500, `cls` < 0.05, `mobile.loaderMs` reviewed (a loader that is fine on desktop can run 4 s on a phone)
 - [ ] `a11y`: 0 serious or critical axe violations; every `contrastNeedsReview` node checked by eye in the screenshots (text over images and canvas)
 - [ ] `keyboard`: skip link first, `noVisibleFocus` and `invisibleFocus` empty, not `stuck`; `k-*` frames show a ring in the system's style
@@ -87,5 +93,5 @@ field.
 - [ ] `desktop.idleMotion` true, or the still page written down as a decision in `DESIGN.md`
 - [ ] Every screenshot read; hero frame works as a poster; mobile frames composed
 - [ ] Navigation transition frames reviewed; menu opens, traps focus and closes on Escape (try it by hand)
-- [ ] Critic subagent's scores all ≥ 8, and its one-line reading of the idea matches the Concept Card
-- [ ] Copy pass: no dashes, no banned words, no placeholder left unmarked
+- [ ] The critic's one-line reading of the idea matches the Concept Card
+- [ ] Copy pass: no dashes, no banned words, no blank left unmarked

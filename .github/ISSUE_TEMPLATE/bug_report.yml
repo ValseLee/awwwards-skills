@@ -10,7 +10,7 @@ body:
         - Install (npx skills add or the Claude Code plugin)
         - Helper script (audit, shoot, og, font, photos, serve)
         - /awwwards output (the site the agent built)
-        - /jury output (the score card)
+        - /jury output (the card)
         - Docs
     validations:
       required: true
